@@ -189,3 +189,27 @@ def test_codex_patch_text_is_not_treated_as_shell(repo):
     patch = "*** Begin Patch\n*** Add File: scripts/clean.sh\n+rm -rf build\n*** End Patch"
     r = run(repo, "bash", {"tool_name": "apply_patch", "tool_input": {"command": patch}}, codex=True)
     assert decision(r) is None
+
+
+def test_verify_does_not_pass_test_data_files_to_test_runner(repo):
+    # tests/ 아래 데이터 파일(JSON 픽스처 등)은 TDD 면제 대상이지만 실행할 테스트 파일은 아니다.
+    # 넘기면 pytest 가 "not found" 로 실패한다 (regist spec 0001 에서 겪음).
+    config = {**PY_CONFIG, "commands": {"test_files": "echo RAN {files} && false"}}
+    configure(repo, config)
+    (repo / "tests/fixtures").mkdir(parents=True)
+    (repo / "tests/fixtures/sample.json").write_text("{}")
+    (repo / "tests/test_samples.py").write_text("")
+    r = run(repo, "verify", {})
+    assert "RAN tests/test_samples.py" in r.stderr
+    assert "sample.json" not in r.stderr
+
+
+def test_verify_runs_full_suite_when_only_test_data_changed(repo):
+    config = {**PY_CONFIG, "commands": {"test": "echo FULL && false", "test_files": "echo RAN {files}"}}
+    configure(repo, config)
+    (repo / "tests/fixtures").mkdir(parents=True)
+    (repo / "tests/fixtures/sample.json").write_text("{}")
+    r = run(repo, "verify", {})
+    assert r.returncode == 2
+    assert "FULL" in r.stderr
+    assert "RAN" not in r.stderr

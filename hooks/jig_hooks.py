@@ -65,11 +65,15 @@ def command_text(tool_input):
 
 # --- tdd ----------------------------------------------------------------------
 
+def is_test_name(rel):
+    """실행할 테스트 파일인가 — 이름으로만 판단한다."""
+    return bool(re.match(r"(test_.*|.*_test\.\w+|.*\.(test|spec)\.\w+)$", Path(rel).name))
+
+
 def is_test_file(rel):
-    name = Path(rel).name
+    """TDD 면제 대상인가 — 테스트 디렉토리 아래 파일(픽스처·헬퍼 포함)도 해당한다."""
     parts = Path(rel).parts
-    return (bool(re.match(r"(test_.*|.*_test\.\w+|.*\.(test|spec)\.\w+)$", name))
-            or any(p in ("tests", "test", "__tests__", "spec") for p in parts[:-1]))
+    return is_test_name(rel) or any(p in ("tests", "test", "__tests__", "spec") for p in parts[:-1])
 
 
 def expected_tests(rel, tdd):
@@ -200,7 +204,7 @@ def cmd_verify(payload, codex):
             failed += "\n===== TDD 위반: 테스트 없는 소스 =====\n" + "\n".join(f"  - {f}" for f in missing)
         commands = config.get("commands", {})
         tests = sorted({t for f in code for t in ([f] if is_test_file(f) else expected_tests(f, config.get("tdd", {})))
-                        if (root / t).exists() and is_test_file(t)})
+                        if (root / t).exists() and is_test_name(t)})
         if commands.get("test_files") and tests:
             failed += run_shell(root, "관련 테스트", commands["test_files"].replace("{files}", " ".join(map(shlex.quote, tests))))
         elif commands.get("test"):
