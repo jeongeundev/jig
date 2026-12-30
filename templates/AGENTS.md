@@ -12,7 +12,7 @@
 | `docs/adr/` | 설계 결정을 바꾸거나 추가할 때 |
 | `docs/GLOSSARY.md` | 이름을 지을 때 — 코드 식별자는 여기 것을 그대로 |
 | `docs/engineering-notes.md` | 처음 만지는 영역에 들어갈 때 — 겪은 함정 |
-| `docs/specs/` | 진행 중인 변경의 명세·계획 (`status: approved` 인 것만 구현 대상) |
+| `docs/specs/` | 진행 중인 변경의 명세 (`status: approved` 인 것만 구현 대상). 작업 티켓과 상태는 명세의 `issue:` 가 가리키는 GitHub Issues |
 
 ## 기술 스택
 - <언어/런타임 버전> [ADR-0001](docs/adr/0001-stack.md)
