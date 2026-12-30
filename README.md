@@ -11,8 +11,8 @@
 |---|---|
 | `bootstrap` | 의도·범위·스택을 묻고, 공식 생성기로 뼈대를 만든 뒤 하네스(AGENTS.md, docs, jig.json, CI)를 채운다 |
 | `adopt` | 기존 코드·문서·이력을 읽고 실제에 맞는 하네스를 만든다. 문서와 코드가 다르면 묻는다 |
-| `spec` | 결정 목록 → 사용자 몫은 질문 → 독립 서브에이전트 검사 → `docs/specs/NNNN-slug/{spec,plan}.md` |
-| `build` | 승인된 명세를 Red → Green → Refactor 로 구현하고 작업마다 실행 증거를 `log.md` 에 남긴다. 명세 기준 리뷰 후 PR |
+| `spec` | 기능·비용·보안·되돌리기 어려운 기술은 함께 정하고 나머지는 정해서 설명 → 독립 서브에이전트 검사 → 승인 → `docs/specs/NNNN-slug/spec.md` 와 GitHub Issues 티켓 |
+| `build` | 승인된 명세의 티켓을 선행 순서대로 Red → Green → Refactor 로 구현하고 작업마다 실행 증거를 `log.md` 에 남긴다. 명세 기준 리뷰 후 PR |
 | `verify` | 프로젝트 전용 실행 검증 절차를 만들고(없을 때) 실제로 돌려 증거를 남긴다 |
 
 ## 훅 (스택 무관)
@@ -29,7 +29,7 @@
 
 ## 설치
 
-필요한 것: `python3` (훅이 표준 라이브러리만 사용), `git`.
+필요한 것: `python3` (훅이 표준 라이브러리만 사용), `git`, 로그인된 `gh` (티켓과 PR. `gh issue create` 가 `--parent`·`--blocked-by` 를 지원하는 버전 — 2.97 에서 확인).
 
 **Claude Code**
 ```text
