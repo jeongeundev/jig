@@ -9,9 +9,9 @@ description: 승인된 명세(docs/specs/NNNN-*/ 의 status: approved)를 테스
 완료는 캡처한 명령 결과로만 판단한다. 에이전트의 "잘 된 것 같다"는 증거가 아니다.
 
 ## 0. 준비
+- 브랜치: 작업 트리가 깨끗한지 확인하고 `git fetch` 뒤 `feat/NNNN-<slug>` 로 옮긴다 (원격에만 있어도). 없으면 main 에서 만든다. 명세는 이 브랜치에 있다.
 - 대상 명세의 `status: approved` 확인. 아니면 `/jig:spec` 으로 돌려보낸다.
-- 브랜치: `feat/NNNN-<slug>`. 이미 있으면 그것을 쓰고, 없으면 main 에서 만든다. 작업 트리가 깨끗한지 확인.
-- 작업 목록: `spec.md` 의 `issue: #N` 의 하위 이슈, 하위가 없으면 그 이슈 자체 (`gh issue view N --json subIssues,blockedBy,state,body`). `issue:` 가 없고 `plan.md` 가 있는 이전 명세는 `plan.md` 의 작업과 `depends:` 를 쓰고, 아래의 이슈 갱신은 건너뛴다. 둘 다 없으면 `/jig:spec` 으로 돌려보낸다.
+- 작업 목록: `spec.md` 의 `issue: #N` 의 하위 이슈, 하위도 본문의 `## 티켓` 목록도 없으면 그 이슈 자체 (`gh issue view N --json subIssues,blockedBy,state,body`). `## 티켓` 목록에 있는데 하위 이슈가 없는 티켓이 있으면 발행이 덜 끝난 것이다 — 구현하지 말고 `/jig:spec` 의 티켓 발행으로 돌려보낸다. `issue:` 가 없고 `plan.md` 가 있는 이전 명세는 `plan.md` 의 작업과 `depends:` 를 쓰고, 아래의 이슈 갱신은 건너뛴다. 둘 다 없으면 `/jig:spec` 으로 돌려보낸다.
 - 시작 전 `jig.json` 의 `commands.test` 를 돌려 기준 상태를 기록한다 (이미 실패하던 테스트를 내 탓으로 착각하지 않도록).
 
 ## 1. 실행 순서
